@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Débora Juliana 💖</title>
+
+    <style>
+        body {
+            background-color: darkred;
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .painel {
+            background-color: white;
+            width: 90%;
+            max-width: 360px;
+            border-radius: 20px;
+            text-align: center;
+            padding: 20px;
+            font-family: 'Franklin Gothic Medium', Arial, sans-serif;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 22px;
+        }
+
+        h2 {
+            font-size: 18px;
+        }
+
+        img {
+            width: 160px;
+            margin: 15px 0;
+        }
+
+        #sim, #nao {
+            width: 120px;
+            height: 45px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            margin: 10px;
+        }
+
+        #sim {
+            background-color: red;
+        }
+
+        #nao {
+            background-color: gray;
+            position: absolute;
+        }
+
+        /* ❤️ CORAÇÕES */
+        .coracao {
+            position: fixed;
+            color: red;
+            animation: subir 4s linear forwards;
+        }
+
+        @keyframes subir {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-800px) scale(1.5);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="painel">
+        <h1>Oi, Débora Juliana 💕</h1>
+
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp4GI8w40BN8XO6KF1m5qbXplKIML6q_gM0w&s" alt="amor">
+
+        <h2>Aceita ser meu amor? 💖</h2>
+
+        <button id="sim" onclick="aceitou()">Sim! 💘</button>
+        <button id="nao" ontouchstart="fuja()" onmouseover="fuja()">Não 😅</button>
+
+        <!-- 🎶 Música -->
+        <iframe id="musica"
+            width="0"
+            height="0"
+            src=""
+            frameborder="0"
+            allow="autoplay; encrypted-media">
+        </iframe>
+    </div>
+
+    <script>
+        function aceitou() {
+            // toca música
+            document.getElementById("musica").src =
+                "https://www.youtube.com/embed/kszkoFI84JU?autoplay=1&controls=0";
+
+            alert("Eu te amo, Débora Juliana! 💖🥰");
+
+            // corações infinitos
+            setInterval(criarCoracao, 250);
+        }
+
+        function criarCoracao() {
+            const coracao = document.createElement("div");
+            coracao.className = "coracao";
+            coracao.innerHTML = "❤️";
+
+            coracao.style.left = Math.random() * window.innerWidth + "px";
+            coracao.style.bottom = "0px";
+            coracao.style.fontSize = (18 + Math.random() * 22) + "px";
+
+            document.body.appendChild(coracao);
+
+            setTimeout(() => coracao.remove(), 4000);
+        }
+
+        function fuja() {
+            const botaoNao = document.getElementById("nao");
+
+            const maxX = window.innerWidth - 140;
+            const maxY = window.innerHeight - 200;
+
+            botaoNao.style.left = Math.random() * maxX + "px";
+            botaoNao.style.top = Math.random() * maxY + "px";
+        }
+    </script>
+
+</body>
+</html>
+
